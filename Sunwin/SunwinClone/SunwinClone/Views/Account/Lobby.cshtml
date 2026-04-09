@@ -1,0 +1,99 @@
+﻿@{
+    Layout = null;
+}
+<style>
+    body {
+        background: #000;
+        color: white;
+        font-family: 'Segoe UI';
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    .top-bar {
+        background: #222;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid gold;
+    }
+
+    .balance-box {
+        background: #444;
+        padding: 5px 15px;
+        border-radius: 20px;
+        color: #ffed4a;
+        font-weight: bold;
+    }
+
+    .lobby {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 50px;
+        flex-wrap: wrap;
+    }
+
+    .game-item {
+        width: 200px;
+        height: 280px;
+        background: linear-gradient(145deg, #333, #111);
+        border: 2px solid gold;
+        border-radius: 15px;
+        text-align: center;
+        transition: 0.3s;
+        cursor: pointer;
+        position: relative;
+    }
+
+        .game-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px gold;
+        }
+
+        .game-item img {
+            width: 150px;
+            margin-top: 20px;
+        }
+
+        .game-item h3 {
+            color: gold;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+    .play-btn {
+        background: red;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="top-bar">
+    <div><b>SUNWIN</b> - Chào, <span id="user">NGUYEN NHU DAT</span></div>
+    <div class="balance-box">Số dư: 1.000.000 <small>đ</small></div>
+</div>
+
+<div class="lobby">
+    <div class="game-item" onclick="location.href='/Game/TaiXiu'">
+        <img src="https://img.icons8.com/color/144/dice.png">
+        <h3>Tài Xỉu</h3>
+        <button class="play-btn">CHƠI NGAY</button>
+    </div>
+
+    <div class="game-item" onclick="location.href='/Game/SicBo'">
+        <img src="https://img.icons8.com/color/144/poker-cards.png">
+        <h3>Sic Bo</h3>
+        <button class="play-btn">CHƠI NGAY</button>
+    </div>
+
+    <div class="game-item" onclick="location.href='/Game/Card'">
+        <img src="https://img.icons8.com/color/144/ace-of-spades.png">
+        <h3>Game Bài</h3>
+        <button class="play-btn">CHƠI NGAY</button>
+    </div>
+</div>

@@ -1,0 +1,304 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #2b0000 url('https://hocbongmy.org/wp-content/uploads/2024/12/Chi-Tiet-Ve-Thoi-Gian-Rut-Tien-Va-Giao-Dich-Tai-Sunwin.png') no-repeat center top;
+            background-size: cover;
+            font-family: 'Segoe UI';
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .sun-header {
+            background: linear-gradient(#3d1f05,#1a0a00);
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-main {
+            width: 95%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .balance {
+            color: gold;
+            font-weight: bold;
+            font-size: 18px
+        }
+
+        /* GAME */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center
+        }
+
+        .game-viewport {
+            overflow-x: auto;
+            display: flex
+        }
+
+        .game-track {
+            display: flex;
+            gap: 20px;
+            padding: 0 50px
+        }
+
+        .btn-game {
+            width: 200px;
+            height: 330px;
+            border-radius: 20px;
+            border: 2px solid #7d5a2a;
+            background-size: cover;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .btn-game:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 20px gold
+            }
+
+        .g0 {
+            background-image: url('https://i.imgur.com/8Q9u2rQ.png')
+        }
+
+        .g1 {
+            background-image: url('https://i.imgur.com/V9Xm1fP.png')
+        }
+
+        .g2 {
+            background-image: url('https://i.imgur.com/mO4P2K4.png')
+        }
+
+        .g3 {
+            background-image: url('https://i.imgur.com/5u9z1Xk.png')
+        }
+
+        .jackpot-tag {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: black;
+            color: gold;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        /* SLOT */
+        #slotPopup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slot-box {
+            background: #111;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 30px gold;
+        }
+
+        .reel {
+            width: 90px;
+            height: 90px;
+            overflow: hidden;
+            border: 3px solid gold;
+            border-radius: 10px;
+        }
+
+            .reel img {
+                width: 100%;
+                transition: transform 0.3s;
+            }
+
+        /* WIN EFFECT */
+        .win {
+            animation: glow 0.5s infinite alternate;
+        }
+        @@keyframes glow {
+            from
+
+        {
+            box-shadow: 0 0 10px gold
+        }
+
+        to {
+            box-shadow: 0 0 40px gold
+        }
+
+        }
+
+        /* MOBILE */
+        @@media(max - width:768px) {
+            .btn-game
+
+        {
+            width: 140px;
+            height: 240px
+        }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="sun-header">
+        <div class="header-main">
+            <img src="https://web.sunwin.live/assets/images/logo_mini.png" width="60">
+            <div class="balance">💰 <span id="balance">0</span></div>
+        </div>
+    </div>
+
+    <!-- GAME -->
+    <div class="main-content">
+        <div class="game-viewport">
+            <div class="game-track">
+
+                @for (int i = 1; i <= 60; i++)
+                {
+                    <div class="btn-game g@(i % 4)" onclick="openGame(@i)">
+                        <div class="jackpot-tag" id="jackpot-@i">5,000,000</div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SLOT POPUP -->
+    <div id="slotPopup">
+        <div class="slot-box">
+
+            <h2 style="color:gold">🎰 SLOT</h2>
+
+            <div style="display:flex;gap:10px;justify-content:center;margin:20px">
+                <div class="reel"><img id="r1"></div>
+                <div class="reel"><img id="r2"></div>
+                <div class="reel"><img id="r3"></div>
+            </div>
+
+            <button onclick="spin()" style="padding:10px 30px;background:red;color:#fff">SPIN</button>
+            <br><br>
+            <button onclick="closeGame()">ĐÓNG</button>
+
+        </div>
+    </div>
+
+    <!-- SOUND -->
+    <audio id="spinSound" src="https://www.soundjay.com/misc/sounds/slot-machine-1.mp3"></audio>
+    <audio id="winSound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+
+    <script>
+        let currentGame=1;
+
+        const imgs=[
+        'https://i.imgur.com/8Q9u2rQ.png',
+        'https://i.imgur.com/V9Xm1fP.png',
+        'https://i.imgur.com/mO4P2K4.png',
+        'https://i.imgur.com/5u9z1Xk.png'
+        ];
+
+        function openGame(id){
+            currentGame=id;
+            document.getElementById("slotPopup").style.display="flex";
+        }
+
+        function closeGame(){
+            document.getElementById("slotPopup").style.display="none";
+        }
+
+        function rand(){
+            return imgs[Math.floor(Math.random()*imgs.length)];
+        }
+
+        // JACKPOT COUNT UP
+        function animateJackpot(el,newVal){
+            let start=Number(el.innerText.replace(/,/g,''))||0;
+            let step=(newVal-start)/20;
+            let i=0;
+            let int=setInterval(()=>{
+                start+=step;
+                el.innerText=Math.floor(start).toLocaleString();
+                i++;
+                if(i>20){clearInterval(int);}
+            },50);
+        }
+
+        // SPIN
+        function spin(){
+
+            let r1=document.getElementById("r1");
+            let r2=document.getElementById("r2");
+            let r3=document.getElementById("r3");
+
+            document.getElementById("spinSound").play();
+
+            let i=0;
+            let anim=setInterval(()=>{
+                r1.src=rand();
+                r2.src=rand();
+                r3.src=rand();
+                i++;
+
+                if(i>25){
+                    clearInterval(anim);
+
+                    fetch('/Game/Play',{
+                        method:'POST',
+                        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+                        body:`gameId=${currentGame}&bet=1000`
+                    })
+                    .then(r=>r.json())
+                    .then(d=>{
+
+                        document.getElementById("balance").innerText=
+                            Number(d.balance).toLocaleString();
+
+                        let jp=document.getElementById("jackpot-"+currentGame);
+                        animateJackpot(jp, Number(d.jackpot));
+
+                        if(d.win){
+                            document.getElementById("winSound").play();
+                            r1.classList.add("win");
+                            r2.classList.add("win");
+                            r3.classList.add("win");
+                        }
+
+                    });
+                }
+            },80);
+        }
+    </script>
+
+</body>
+</html>

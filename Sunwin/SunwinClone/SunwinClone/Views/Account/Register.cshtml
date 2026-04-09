@@ -1,0 +1,19 @@
+﻿@{
+    Layout = null;
+}
+<style>
+    body { background: #1a1a1a; color: gold; font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .reg-box { background: #222; padding: 30px; border: 2px solid gold; border-radius: 15px; box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); width: 300px; text-align: center; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #444; background: #333; color: white; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; background: linear-gradient(180deg, #ffed4a, #e1b200); border: none; font-weight: bold; cursor: pointer; border-radius: 5px; text-transform: uppercase; }
+    h2 { margin-bottom: 20px; text-shadow: 2px 2px 5px black; }
+</style>
+
+<div class="reg-box">
+    <h2>SUNWIN ĐĂNG KÝ</h2>
+    <input type="text" placeholder="Tên đăng nhập" />
+    <input type="password" placeholder="Mật khẩu" />
+    <input type="password" placeholder="Nhập lại mật khẩu" />
+    <button onclick="location.href='/Account/Lobby'">ĐĂNG KÝ NGAY</button>
+    <p style="font-size: 12px; color: #888; margin-top: 15px;">Đã có tài khoản? <a href="/Account/Login" style="color: gold;">Đăng nhập</a></p>
+</div>
